@@ -25,6 +25,13 @@ class AppState:
         return state
 
     @property
+    def server_url(self) -> str:
+        """Return the server URL without requiring a token."""
+        if self._config is not None:
+            return self._config.server_url
+        return load_server()
+
+    @property
     def config(self) -> SubmittyConfig:
         """Load config on first access."""
         if self._config is None:

@@ -6,6 +6,7 @@ from typing_extensions import Annotated
 
 from submitty_cli.client import APIError
 from submitty_cli.commands.auth import auth_app
+from submitty_cli.commands.course import course_app
 from submitty_cli.config import ConfigError
 from submitty_cli.output import OutputFormat, print_error
 from submitty_cli.state import AppState
@@ -17,6 +18,7 @@ app = typer.Typer(
     no_args_is_help=True,
 )
 app.add_typer(auth_app, name="auth", help="Authentication commands")
+app.add_typer(course_app, name="course", help="Course management commands")
 
 
 @app.callback()

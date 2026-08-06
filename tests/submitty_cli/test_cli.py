@@ -14,6 +14,7 @@ def test_app_help():
 def test_no_args_shows_help():
     result = runner.invoke(app, [])
     assert "auth" in result.output
+    assert "course" in result.output
 
 
 def test_auth_help():
@@ -21,3 +22,10 @@ def test_auth_help():
     assert result.exit_code == 0
     assert "token" in result.output
     assert "status" in result.output
+
+
+def test_course_help():
+    result = runner.invoke(app, ["course", "--help"])
+    assert result.exit_code == 0
+    assert "list" in result.output
+    assert "create" in result.output

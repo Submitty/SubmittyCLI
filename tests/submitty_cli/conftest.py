@@ -1,8 +1,6 @@
-# pylint: disable=redefined-outer-name
-from unittest.mock import MagicMock
-
 import pytest
 from typer.testing import CliRunner
+from unittest.mock import MagicMock
 
 from submitty_cli.config import SubmittyConfig
 from submitty_cli.state import AppState
