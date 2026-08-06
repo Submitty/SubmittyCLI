@@ -34,8 +34,11 @@ class SubmittyClient:
             timeout=30.0,
         )
 
-    def _raise_for_status(self, response: httpx.Response) -> None:
-        """Translate HTTP error codes and application-level failures into typed exceptions."""
+    def _raise_for_status(self, response: httpx.Response) -> dict:
+        """Translate HTTP error codes and application-level failures into typed exceptions.
+
+        Returns the parsed JSON body on success so callers don't need to parse it again.
+        """
         if response.status_code == 401:
             raise AuthError("Authentication failed — check your token", 401)
         if response.status_code == 404:
@@ -46,30 +49,25 @@ class SubmittyClient:
             except ValueError:
                 message = response.text
             raise APIError(f"API error {response.status_code}: {message}", response.status_code)
-        try:
-            body = response.json()
-            if body.get("status") == "fail":
-                raise APIError(body.get("message", "Request failed"), response.status_code)
-        except (ValueError, AttributeError):
-            pass
+        body = response.json()
+        if isinstance(body, dict) and body.get("status") == "fail":
+            raise APIError(body.get("message", "Request failed"), response.status_code)
+        return body
 
     def get(self, path: str, **kwargs: object) -> dict:
         """Send a GET request and return the parsed JSON body."""
         response = self._http.get(path, **kwargs)
-        self._raise_for_status(response)
-        return response.json()
+        return self._raise_for_status(response)
 
     def post(self, path: str, **kwargs: object) -> dict:
         """Send a POST request and return the parsed JSON body."""
         response = self._http.post(path, **kwargs)
-        self._raise_for_status(response)
-        return response.json()
+        return self._raise_for_status(response)
 
     def put(self, path: str, **kwargs: object) -> dict:
         """Send a PUT request and return the parsed JSON body."""
         response = self._http.put(path, **kwargs)
-        self._raise_for_status(response)
-        return response.json()
+        return self._raise_for_status(response)
 
     def close(self) -> None:
         """Close the underlying HTTP connection pool."""
