@@ -1,4 +1,4 @@
-# submitty-cli
+# SubmittyCLI
 
 A unified command-line interface for Submitty system administration. This tool is the long-term replacement for the collection of individual scripts in [`sbin/`](https://github.com/Submitty/Submitty/tree/main/sbin), consolidating them into a single, fully-tested CLI that operates through the [Submitty REST API](https://submitty.org/developer/api).
 
